@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+<!-- Head section of the html -->
+{% block head %} {% endblock %}
+
+<!-- Body section of the html -->
+{% block body %}
+
+<div class="px-4 pt-5 my-5 text-center border-bottom">
+    <h1 class="display-4 fw-bold text-body-emphasis">Grade Calculator</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">
+            Quickly input your class and grades into this site and let the
+            program do its work for you.
+        </p>
+        <!-- <div class="d-grid gap-2 d-sm-flex justify-content-sm-center mb-5">
+            <button type="button" class="btn btn-primary btn-lg px-4 me-sm-3">
+                Primary button
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-lg px-4">
+                Secondary
+            </button>
+        </div> -->
+    </div>
+    <div class="overflow-hidden" style="max-height: 30vh">
+        <div class="container px-5">
+            <img
+                src="static/images/calc_image.jpg"
+                class="img-fluid border rounded-3 shadow-lg mb-4"
+                alt="Calculator with notebook"
+                width="700"
+                height="500"
+                loading="lazy"
+            />
+        </div>
+    </div>
+</div>
+
+<main>
+    <div class="container table-responsive table-responsive-sm">
+        <table class="table table-bordered border-dark">
+            <thead>
+                <tr>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Weight (%)</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Grade</th>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider" id="grade-body">
+                <tr>
+                    <th scope="row">
+                        <input
+                            type="text"
+                            placeholder="e.g. Exams"
+                            maxlength="20"
+                        />
+                    </th>
+                    <td><input type="number" max="100" class="percent" /></td>
+                    <td><input type="number" max="100" class="score" /></td>
+                    <td>
+                        <input type="text" class="grade readonly" readonly />
+                    </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3"><strong>Total Grade</strong></td>
+                    <td>
+                        <input
+                            type="text"
+                            id="total-grade"
+                            class="highlight readonly"
+                            readonly
+                        />
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+        <div class="d-grid gap-2 d-md-block">
+            <button
+                id="add-row-btn"
+                class="btn btn-outline-success"
+                type="button"
+            >
+                Add Row
+            </button>
+            <button
+                id="del-row-btn"
+                class="btn btn-outline-danger"
+                type="button"
+            >
+                Delete Row
+            </button>
+            <button
+                id="submit-grades-btn"
+                class="btn btn-primary"
+                type="button"
+            >
+                Submit Grades
+            </button>
+            <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="fetchGrades()"
+            >
+                View My Grades
+            </button>
+        </div>
+    </div>
+
+    <!-- a div where grades will be shown -->
+    <div id="grade-results" class="mt-4"></div>
+</main>
+
+{%endblock %}
